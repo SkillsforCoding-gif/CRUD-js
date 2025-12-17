@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!DOCTYPE html>
+    <!-- NABAR -->
+    <nav
+      id="nav"
+      class="bg-white header-shadow border-bottom"
+      data-bs-toggle="modal"
+      data-bs-target="#contactModal"
+    >
+      <div class="container-xxl px-3 py-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="header-icon-bg logo shadow-sm rounded-3 d-flex align-items-center justify-content-center me-1"
+            >
+              <i class="fas fa-address-book fa-lg text-white"></i>
+            </div>
+            <div>
+              <h1 class="fs-4 fw-bold text-dark mb-0">
+                Contact<span>Hub</span>
+              </h1>
+              <p class="text-secondary small mb-0">Smart Contact Manager</p>
+            </div>
+          </div>
+
+          <div class="d-none my-btn d-md-flex align-items-center gap-4">
+            <button
+              id="addContactBtn"
+              class="btn btn-lg fw-semibold text-white rounded-3 shadow-lg d-flex align-items-center justify-content-center py-1 transition-all-03"
+            >
+              + Add Contact
+            </button>
+            <button
+              class="btn btn-outline-light rounded-3 d-none d-sm-flex text-secondary p-2 me-1 transition-all-03"
+            >
+              <i class="fas fa-bell fa-lg"></i>
+            </button>
+            <button
+              class="btn btn-outline-light rounded-3 d-none d-sm-flex text-secondary p-2 transition-all-03"
+            >
+              <i class="fas fa-gear fa-lg"></i>
+            </button>
+
+            <img
+              src="./images/avatar-2.jpg"
+              alt="Profile"
+              class="rounded-circle border border-warning"
+              style="width: 40px; height: 40px"
+            />
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- nav content -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 p-4">
+          <div class="modal-header border-0">
+            <h5 class="modal-title fw-bold">Add New Contact</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label>Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="yourName"
+                  placeholder="Enter name"
+                />
+              </div>
+              <div class="mb-3">
+                <label>Phone Number</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="yourNumber"
+                  placeholder="Enter your Number"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="yourEmail"
+                  placeholder="name@example.com"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label>Address</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="yourAddress"
+                  placeholder="Enter address"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label>Group</label>
+                <select class="form-select" id="yourGroup">
+                  <option>Select a group</option>
+                  <option>Family</option>
+                  <option>Friends</option>
+                  <option>Work</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label>Notes</label>
+                <textarea
+                  class="form-control"
+                  rows="2"
+                  id="yourText"
+                  placeholder="Add notes"
+                ></textarea>
+              </div>
+
+              <div class="mb-3 d-flex gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="fav" />
+                  <label class="form-check-label" for="fav">⭐ Favorite</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="em" />
+                  <label class="form-check-label" for="em">💗 Emergency</label>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button
+                  type="button"
+                  class="btn btn-light w-50"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel
+                </button>
+                <button
+                  onclick="addContact()"
+                  type="button"
+                  data-bs-dismiss="modal"
+                  class="btn btn-primary w-50"
+                >
+                  Save Contact
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- END NAVBAR -->
+    <!-- START SECTION -->
+    <section class="mt-5">
+      <div class="container-xxl">
+        <div class="row row-cols-2 row-cols-md-3 g-3 g-sm-4">
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm border-0 rounded-4 transition-all-03 hover-shadow-md"
+            >
+              <div
+                class="card-body p-4 p-sm-4 d-flex align-items-center gap-3 gap-sm-4"
+              >
+                <div
+                  class="stat-icon-bg stat-icon-blue shadow-sm rounded-3 d-flex align-items-center justify-content-center"
+                >
+                  <i class="fas fa-users fa-sm text-white"></i>
+                </div>
+                <div>
+                  <p
+                    class="text-xs text-secondary text-uppercase fw-medium mb-1"
+                  >
+                    Total
+                  </p>
+                  <p class="h3 fw-bold text-dark mb-0" id="total">0</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm border-0 rounded-4 transition-all-03 hover-shadow-md"
+            >
+              <div
+                class="card-body p-4 p-sm-4 d-flex align-items-center gap-3 gap-sm-4"
+              >
+                <div
+                  class="stat-icon-bg stat-icon-amber shadow-sm rounded-3 d-flex align-items-center justify-content-center"
+                >
+                  <i class="fas fa-star fa-sm text-white"></i>
+                </div>
+                <div>
+                  <p
+                    class="text-xs text-secondary text-uppercase fw-medium mb-1"
+                  >
+                    Favorites
+                  </p>
+                  <p class="h3 fw-bold text-dark mb-0" id="favorite2">0</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm border-0 rounded-4 transition-all-03 hover-shadow-md"
+            >
+              <div
+                class="card-body p-4 p-sm-4 d-flex align-items-center gap-3 gap-sm-4"
+              >
+                <div
+                  class="stat-icon-bg stat-icon-rose shadow-sm rounded-3 d-flex align-items-center justify-content-center"
+                >
+                  <i class="fas fa-heart-pulse fa-sm text-white"></i>
+                </div>
+                <div>
+                  <p
+                    class="text-xs text-secondary text-uppercase fw-medium mb-1"
+                  >
+                    Emergency
+                  </p>
+                  <p class="h3 fw-bold text-dark mb-0" id="Emergency">0</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="container-xxl mt-5">
+      <div class="row">
+        <!-- LEFT SIDE (All Contacts) -->
+        <div class="col-md-8">
+          <h2 class="fw-bold">All Contacts</h2>
+          <p class="text-secondary mb-4">Manage and organize your contacts</p>
+
+          <div class="mb-4">
+            <div class="input-group">
+              <span
+                class="input-group-text bg-white border-end-0 py-3 ps-3 pe-0 text-secondary"
+                style="border-radius: 1rem 0 0 1rem"
+              >
+                <i class="fas fa-magnifying-glass"></i>
+              </span>
+              <input
+                type="text"
+                id="searchInput"
+                oninput="searchItem()"
+                class="form-control border-start-0 py-3 shadow-sm focus-ring-none"
+                placeholder="Search by name, phone, or email..."
+                style="border-radius: 0 1rem 1rem 0"
+              />
+            </div>
+          </div>
+
+          <div id="contactsContainer" class="row g-4">
+            <div class="row row-cols-1 g-4">
+              <!-- <div
+                class="col-sm-6 col-md-12 col-lg-6 contact-card-item"
+                data-id="contact_1"
+                data-name="abdelrhman"
+                data-phone="01048412120"
+                data-email="afnafkm@gmail.com"
+                data-address="afafadgdsg"
+                data-group="friends"
+                data-favorite="false"
+                data-emergency="true"
+              >
+                <div
+                  class="card h-100 shadow-sm border-light rounded-4 transition-all-03 hover-shadow-lg hover-border-secondary"
+                >
+                  <div
+                    class="card-body p-4 pb-3 d-flex flex-column flex-grow-1"
+                  >
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="position-relative flex-shrink-0">
+                        <div
+                          class="contact-avatar-lg rounded-3 contact-avatar-default d-flex align-items-center justify-content-center text-white fw-bold shadow-sm"
+                        >
+                          A
+                        </div>
+                        <div
+                          class="position-absolute top-0 start-0 badge-icon-sm rounded-circle bg-rose text-white d-flex align-items-center justify-content-center shadow-sm border border-2 border-white"
+                        >
+                          <i class="fas fa-heart-pulse fa-2xs"></i>
+                        </div>
+                      </div>
+                      <div class="flex-grow-1 min-w-0 pt-1">
+                        <h3 class="h6 fw-semibold text-dark text-truncate mb-1">
+                          abdelrhman
+                        </h3>
+                        <div class="d-flex align-items-center gap-2 mt-1">
+                          <div
+                            class="icon-sm-bg rounded-2 bg-blue-light text-blue d-flex align-items-center justify-content-center flex-shrink-0"
+                          >
+                            <i class="fas fa-phone fa-sm text-blue"></i>
+                          </div>
+                          <span class="text-secondary text-sm text-truncate"
+                            >01048412120</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 space-y-2">
+                      <div class="d-flex align-items-center gap-2">
+                        <div
+                          class="icon-sm-bg rounded-2 bg-violet-light text-violet d-flex align-items-center justify-content-center flex-shrink-0"
+                        >
+                          <i class="fas fa-envelope fa-sm"></i>
+                        </div>
+                        <span class="text-secondary text-sm text-truncate"
+                          >afnafkm@gmail.com</span
+                        >
+                      </div>
+                      <div class="d-flex align-items-center gap-2">
+                        <div
+                          class="icon-sm-bg rounded-2 bg-green-light text-green d-flex align-items-center justify-content-center flex-shrink-0"
+                        >
+                          <i class="fas fa-location-dot fa-sm"></i>
+                        </div>
+                        <span class="text-secondary text-sm text-truncate"
+                          >afafadgdsg</span
+                        >
+                      </div>
+                    </div>
+
+                    <div
+                      class="d-flex flex-wrap gap-2 mt-3 pt-2 border-top border-light-subtle"
+                    >
+                      <span
+                        class="badge rounded-pill bg-primary text-white fw-medium text-xs text-capitalize"
+                        >Friends</span
+                      >
+                      <span
+                        class="badge rounded-pill bg-danger text-white fw-medium text-xs text-capitalize"
+                        >Emergency</span
+                      >
+                    </div>
+                  </div>
+
+                  <div
+                    class="card-footer bg-light p-3 d-flex align-items-center justify-content-between border-0"
+                  >
+                    <div class="d-flex align-items-center gap-2">
+                      <a
+                        href="tel:01048412120"
+                        class="btn btn-icon btn-green-light text-green rounded-3 transition-all-03 p-0"
+                        title="Call"
+                      >
+                        <i class="fas fa-phone fa-sm"></i>
+                      </a>
+                      <button
+                        onclick="emailContact('afnafkm@gmail.com')"
+                        class="btn btn-icon btn-violet-light text-violet rounded-3 transition-all-03 p-0"
+                        title="Email"
+                      >
+                        <i class="fas fa-envelope fa-sm"></i>
+                      </button>
+                      <button
+                        class="btn btn-icon btn-light text-secondary rounded-3 transition-all-03 p-0"
+                        title="Notes"
+                      >
+                        <i class="fas fa-comment-dots fa-sm"></i>
+                      </button>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <button
+                        onclick="toggleFavorite('contact_1')"
+                        class="btn btn-icon btn-light text-secondary rounded-3 transition-all-03 p-0 hover-text-amber"
+                        title="Favorite"
+                      >
+                        <i class="far fa-star fa-sm"></i>
+                      </button>
+                      <button
+                        onclick="toggleEmergency('contact_1')"
+                        class="btn btn-icon btn-rose-light text-rose rounded-3 transition-all-03 p-0"
+                        title="Emergency"
+                      >
+                        <i class="fas fa-heart-pulse fa-sm"></i>
+                      </button>
+                      <button
+                        onclick="editContactHandler('contact_1')"
+                        class="btn btn-icon btn-light text-secondary rounded-3 transition-all-03 p-0 hover-bg-indigo-light hover-text-indigo"
+                        title="Edit"
+                      >
+                        <i class="fas fa-pen fa-sm"></i>
+                      </button>
+                      <button
+                        onclick="deleteContactHandler('contact_1')"
+                        class="btn btn-icon btn-light text-secondary rounded-3 transition-all-03 p-0 hover-bg-rose-light hover-text-rose"
+                        title="Delete"
+                      >
+                        <i class="fas fa-trash fa-sm"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+             
+              <div
+                class="col-sm-6 col-md-12 col-lg-6 contact-card-item"
+                data-id="contact_1"
+                data-name="abdelrhman"
+                data-phone="01048412120"
+                data-email="afnafkm@gmail.com"
+                data-address="afafadgdsg"
+                data-group="friends"
+                data-favorite="false"
+                data-emergency="true"
+              >
+                <div
+                  class="card h-100 shadow-sm border-light rounded-4 transition-all-03 hover-shadow-lg hover-border-secondary"
+                >
+                  <div
+                    class="card-body p-4 pb-3 d-flex flex-column flex-grow-1"
+                  >
+                    <div class="d-flex align-items-start gap-3">
+                      <div class="position-relative flex-shrink-0">
+                        <div
+                          class="contact-avatar-lg rounded-3 contact-avatar-default d-flex align-items-center justify-content-center text-white fw-bold shadow-sm"
+                        >
+                          A
+                        </div>
+                        <div
+                          class="position-absolute top-0 start-0 badge-icon-sm rounded-circle bg-rose text-white d-flex align-items-center justify-content-center shadow-sm border border-2 border-white"
+                        >
+                          <i class="fas fa-heart-pulse fa-2xs"></i>
+                        </div>
+                      </div>
+                      <div class="flex-grow-1 min-w-0 pt-1">
+                        <h3 class="h6 fw-semibold text-dark text-truncate mb-1">
+                          abdelrhman
+                        </h3>
+                        <div class="d-flex align-items-center gap-2 mt-1">
+                          <div
+                            class="icon-sm-bg rounded-2 bg-blue-light text-blue d-flex align-items-center justify-content-center flex-shrink-0"
+                          >
+                            <i class="fas fa-phone fa-sm text-blue"></i>
+                          </div>
+                          <span class="text-secondary text-sm text-truncate"
+                            >01048412120</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 space-y-2">
+                      <div class="d-flex align-items-center gap-2">
+                        <div
+                          class="icon-sm-bg rounded-2 bg-violet-light text-violet d-flex align-items-center justify-content-center flex-shrink-0"
+                        >
+                          <i class="fas fa-envelope fa-sm"></i>
+                        </div>
+                        <span class="text-secondary text-sm text-truncate"
+                          >afnafkm@gmail.com</span
+                        >
+                      </div>
+                      <div class="d-flex align-items-center gap-2">
+                        <div
+                          class="icon-sm-bg rounded-2 bg-green-light text-green d-flex align-items-center justify-content-center flex-shrink-0"
+                        >
+                          <i class="fas fa-location-dot fa-sm"></i>
+                        </div>
+                        <span class="text-secondary text-sm text-truncate"
+                          >afafadgdsg</span
+                        >
+                      </div>
+                    </div>
+
+                    <div
+                      class="d-flex flex-wrap gap-2 mt-3 pt-2 border-top border-light-subtle"
+                    >
+                      <span
+                        class="badge rounded-pill bg-primary text-white fw-medium text-xs text-capitalize"
+                        >Friends</span
+                      >
+                      <span
+                        class="badge rounded-pill bg-danger text-white fw-medium text-xs text-capitalize"
+                        >Emergency</span
+                      >
+                    </div>
+                  </div>
+
+                  <div
+                    class="card-footer bg-light p-3 d-flex align-items-center justify-content-between border-0"
+                  >
+                    <div class="d-flex align-items-center gap-2">
+                      <a
+                        href="tel:01048412120"
+                        class="btn btn-icon btn-green-light text-green rounded-3 transition-all-03 p-0"
+                        title="Call"
+                      >
+                        <i class="fas fa-phone fa-sm"></i>
+                      </a>
+                      <button
+                        onclick="emailContact('afnafkm@gmail.com')"
+                        class="btn btn-icon btn-violet-light text-violet rounded-3 transition-all-03 p-0"
+                        title="Email"
+                      >
+                        <i class="fas fa-envelope fa-sm"></i>
+                      </button>
+                      <button
+                        class="btn btn-icon btn-light text-secondary rounded-3 transition-all-03 p-0"
+                        title="Notes"
+                      >
+                        <i class="fas fa-comment-dots fa-sm"></i>
+                      </button>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <button
+                        onclick="toggleFavorite('contact_1')"
+                        class="btn btn-icon btn-light text-secondary rounded-3 transition-all-03 p-0 hover-text-amber"
+                        title="Favorite"
+                      >
+                        <i class="far fa-star fa-sm"></i>
+                      </button>
+                      <button
+                        onclick="toggleEmergency('contact_1')"
+                        class="btn btn-icon btn-rose-light text-rose rounded-3 transition-all-03 p-0"
+                        title="Emergency"
+                      >
+                        <i class="fas fa-heart-pulse fa-sm"></i>
+                      </button>
+                      <button
+                        onclick="editContactHandler('contact_1')"
+                        class="btn btn-icon btn-light text-secondary rounded-3 transition-all-03 p-0 hover-bg-indigo-light hover-text-indigo"
+                        title="Edit"
+                      >
+                        <i class="fas fa-pen fa-sm"></i>
+                      </button>
+                      <button
+                        onclick="deleteContactHandler('contact_1')"
+                        class="btn btn-icon btn-light text-secondary rounded-3 transition-all-03 p-0 hover-bg-rose-light hover-text-rose"
+                        title="Delete"
+                      >
+                        <i class="fas fa-trash fa-sm"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE (Favorites + Emergency) -->
+        <div class="col-md-4">
+          <!-- Favorites Card -->
+          <div class="card shadow-sm border-0 rounded-4 p-3 mb-4">
+            <h5 class="fw-bold d-flex align-items-center gap-2">
+              <i class="fas fa-star text-warning"></i> Favorites
+            </h5>
+            <p class="text-secondary small">Quick access to starred contacts</p>
+            <div id="favorite">
+              <!-- <div
+              class="d-flex align-items-center justify-content-between bg-light rounded-4 p-3 mt-2"
+            >
+              <div class="d-flex align-items-center gap-3">
+                <div
+                  class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center"
+                  style="width: 45px; height: 45px; font-size: 20px"
+                >
+                  A
+                </div>
+                <div>
+                  <p class="fw-bold mb-0">abdelrhman</p>
+                  <p class="text-secondary small mb-0">01048412120</p>
+                </div>
+              </div>
+              <button class="btn btn-success rounded-circle p-2">
+                <i class="fas fa-phone"></i>
+              </button>
+            </div> -->
+            </div>
+          </div>
+
+          <!-- Emergency Card -->
+          <div class="card shadow-sm border-0 rounded-4 p-3" >
+            <h5 class="fw-bold d-flex align-items-center gap-2">
+              <i class="fas fa-heart-pulse text-danger"></i> Emergency
+            </h5>
+            <p class="text-secondary small">
+              Important contacts for urgent calls
+            </p>
+      <div id="emergency">
+            <!-- <div
+              class="d-flex align-items-center justify-content-between bg-light rounded-4 p-3 mt-2"
+            >
+              <div class="d-flex align-items-center gap-3">
+                <div
+                  class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center"
+                  style="width: 45px; height: 45px; font-size: 20px"
+                >
+                  A
+                </div>
+                <div>
+                  <p class="fw-bold mb-0">abdelrhman</p>
+                  <p class="text-secondary small mb-0">01048412120</p>
+                </div>
+              </div>
+              <button class="btn btn-danger rounded-circle p-2">
+                <i class="fas fa-phone"></i>
+              </button>
+            </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js\/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
